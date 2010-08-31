@@ -13,8 +13,9 @@ This list is broadcast to all plugins, which can handle it in their handle_event
 <code>
 handle_event(Msg, State) ->
    case Msg of
-     {Pid, {match, [Nick, _Name, <<"PRIVMSG">>, <<"#",Channel/binary>>, Message]}} ->
+     {Ref, {match, [Sender, _Name, <<"PRIVMSG">>, <<"#",Channel/binary>>, Message]}} ->
       ... process the request ... 
+         Ref:send_data(["NOTICE ", <<"#",Channel/binary>>, " :hello world"]),
         {ok, NewState}
      _ ->  %% catch all
        {ok, State}
