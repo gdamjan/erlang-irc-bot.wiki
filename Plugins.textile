@@ -15,13 +15,12 @@ handle_event(Msg, State) ->
    case Msg of
      {Ref, {match, [Sender, _Name, <<"PRIVMSG">>, <<"#",Channel/binary>>, Message]}} ->
       ... process the request ... 
-         Ref:send_data(["NOTICE ", <<"#",Channel/binary>>, " :hello world"]),
         {ok, NewState}
      _ ->  %% catch all
        {ok, State}
     end.
 </code>
 </pre>
-If the plugin wants to reply to the request it can send a message to the master process via the Pid, i.e <code>Pid ! {send_data, "PRIVMSG #channel :response"}</code>.
+If the plugin wants to reply to the request it can send a message to the master process via the Ref, i.e <code>Ref:send_data([..,..])</code>.
 
 The State variable is used for keeping some State in the handler. The state is initalized in the init/1 function in the module. As the handle_event/2 returns it should return witk the tuple {ok, NewState}.
