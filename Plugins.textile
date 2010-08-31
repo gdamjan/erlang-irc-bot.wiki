@@ -9,8 +9,8 @@ As each message is received from the server, it will be parsed/splited to a list
 The most used Command would be <<"PRIVMSG">> which has one CommandParam which is either the channel name (if i starts with a #) or the bot Nick if it's a direct message.
 
 This list is broadcast to all plugins, which can handle it in their handle_event/2 function:
-<pre>
-<code>
+
+<pre><code>
 handle_event(Msg, State) ->
    case Msg of
      {Ref, {match, [Sender, _Name, <<"PRIVMSG">>, <<"#",Channel/binary>>, Message]}} ->
@@ -19,9 +19,9 @@ handle_event(Msg, State) ->
      _ ->  %% catch all
        {ok, State}
     end.
-</code>
-</pre>
+</code></pre>
+
 If the plugin wants to reply to the request it can send a message to the master process via the Ref, i.e
-<code>Ref:send_data(["PRIVMSG ",<<"#channel">>," :response"])</code>.
+<code>Ref:send_data(["PRIVMSG ", <<"#channel">>, " :response"])</code>.
 
 The State variable is used for keeping some State in the handler. The state is initalized in the init/1 function in the module. As the handle_event/2 returns it should return witk the tuple {ok, NewState}.
