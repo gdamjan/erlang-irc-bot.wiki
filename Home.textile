@@ -1,1 +1,23 @@
-Welcome to the erlang-irc-bot wiki!
+AsciiGram of the Architecture
+
+ 
+bc. .
+                                          .-------------.
+                                        ... plugins     |
+                            .---------. | `-------------'
+               start_link   |         | | .-------------.
+             +------=>------+ plugin  | +-+ plugins     |
+             |    & notify  | manager ``| `-------------'
+             |              |         | |     ······
+        .----+-----.        `---------' | .-------------.
+control |gen_server|                    ..| plugins     |
+------->| per irc  |                      `-------------'
+        |connection|
+        `----+-----'
+             |             .----------.
+             |             |          |    tcp/ip
+             |             |connection| send & receive
+             +-<=---=>-----+ process  +------<=>--
+              (re)start    |          |  die on error
+              & monitor    `----------'
+.
