@@ -21,6 +21,7 @@ handle_event(Msg, State) ->
     end.
 </code>
 </pre>
-If the plugin wants to reply to the request it can send a message to the master process via the Ref, i.e <code>Ref:send_data([..,..])</code>.
+If the plugin wants to reply to the request it can send a message to the master process via the Ref, i.e
+<code>Ref:send_data(["PRIVMSG ",<<"#channel">>," :response"])</code>.
 
 The State variable is used for keeping some State in the handler. The state is initalized in the init/1 function in the module. As the handle_event/2 returns it should return witk the tuple {ok, NewState}.
