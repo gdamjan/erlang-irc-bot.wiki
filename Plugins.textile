@@ -12,7 +12,7 @@ This list is broadcast to all plugins, which can handle it in their handle_event
 
 <pre><code>handle_event(Msg, State) ->
    case Msg of
-     {Ref, {match, [Sender, _Name, <<"PRIVMSG">>, <<"#",Channel/binary>>, Message]}} ->
+     {in, Ref, [Sender, _Name, <<"PRIVMSG">>, <<"#",Channel/binary>>, Message]} ->
       ... process the request ... 
         {ok, NewState}
      _ ->  %% catch all
