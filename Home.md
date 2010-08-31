@@ -1,0 +1,1 @@
+Welcome to the erlang-irc-bot wiki!
