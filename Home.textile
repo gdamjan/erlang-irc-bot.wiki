@@ -25,3 +25,6 @@ control | gen_fsm  |                    ..| plugins     |
 A deliberate design choice of this ircbot is that I don't register any processes in the global process namespace. Everything is caried along, from function to function, as state. That makes it webscale :)
 
 The FSM has 4 states: offline, connecting, registering and online. I'm still thinking if I need to add disconnecting state.
+
+ps.
+also checkout the documentation about [[Plugins]].
