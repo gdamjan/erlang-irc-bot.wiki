@@ -25,5 +25,8 @@ The ready state is the main operational state of the ircbot. It handles a {send,
 
 The ready state doesn't have any timeouts, but the connection process will die if there's nohing happening for some time. In the ready state I handle the exit event, which as ever will change to standby and trigger a reconnect event. 
 
+## Other handlers
+There is a global synchronous handler for the `disconnect` command. And also for plugin management, the commands add_plugin, delete_plugin and which_plugins are mapped on the ircbot_plugins/gen_event functions.
+
 ### notes
 There are some catch-all event handlers in almost all the states that should probably be removed. It's a kind of defensive programing that's not idiomatic in the Erlang world. The Erlang way is "fail early, fail often… and use supervisors!".
