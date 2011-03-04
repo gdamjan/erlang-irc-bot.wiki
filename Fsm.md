@@ -11,7 +11,7 @@ The reconnect command calculates a delay, based on if it's a fast or a backoff r
 ## connecting
 In the connecting state we handle 3 events: `timeout`, `exit` and `success`. success is sent from the connection process when the TCP connection is successfully established, the bot then sends the irc login commands and changes to the `registering` state (again  with a timeout set, REGISTER_TIMEOUT).
 
-The `exit` event is triggered when the fsm detects that the connection child process is dead (see also handle_info in the fsm source). `timeout` is triggered if no other event is received for CONNECT_TIMEOUT time (this needs to be at least as long as a dns resolve could take). Both on `exit` and `timeout` the handler will send a reconnect event to itself and change back to the `standby` state.
+The `exit` event is triggered when the fsm detects that the connection child process is dead (see also handle_info in the fsm source). `timeout` is triggered if no other event is received for CONNECT_TIMEOUT time (this needs to be at least as long as a dns resolve could take). Both on exit and timeout the handler will send a reconnect event to itself and change back to the `standby` state.
 
 ## registering
 The registering state is very similar to the `connecting`. It similarly handles a `timeout` and `exit` events and goes back to the `standby` state. It waits for the welcome command (001) from the irc server, and if it receives it, it'll notify the plugins that the system is online, and continue to the `ready` state.
@@ -21,5 +21,5 @@ The ready state is the main operational state of the ircbot. It handles a {send,
 
 The ready state doesn't have any timeouts, but the connection process will die if there's nohing happening for some time. In the `ready` state will then handle the exit event, which as ever will change to standby and trigger a reconnect event. 
 
-
+### notes
 There are some catch-all event handlers in almost all the states that should probably be removed. It's a kind of defensive programing that's not idiomatic in the Erlang world. The Erlang way is "fail early, fail often… and use supervisors!".
