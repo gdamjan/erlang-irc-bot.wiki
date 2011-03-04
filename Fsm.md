@@ -1,11 +1,11 @@
 # Finite State Machine (FSM)
 Here I try to document the finite state machine I've created for the bot.
 
-The core of the bot is a [[gen_fsm|http://www.erlang.org/doc/man/gen_fsm.html]] process that has two child processes. One is a [[gen_event|http://www.erlang.org/doc/man/gen_event.html]] process that manages the [[Plugins]]. The other is a process that handles the tcp connection.
+The core of the bot is a [[gen_fsm|http://www.erlang.org/doc/man/gen_fsm.html]] process that has two child processes. First of the children is a [[gen_event|http://www.erlang.org/doc/man/gen_event.html]] process that manages the [[Plugins]]. The other process is created when needed and handles the tcp connection.
 
 The FSM (ircbot_fsm.erl) has 4 states: `standby`, `connecting`, `registering` and `ready`. The bot starts in the `standby` state and it only cares about 2 events, the `connect` and `reconnect` commands. When it receives the `connect` command, it'll spawn a connection process and change to the `connecting` state. It will also set a timeout (CONNECT_TIMEOUT), so that if no events happen in that time, a timeout event is sent.
 
-The `reconnect` command calculates a delay, based on if it's a fast or a backoff reconnect, and fires a delayed connect event with gen_fsm:send_event_after/2. The backoff delay is a quadratic one (tries² × BACKOFF_DELAY + RECONNECT_DELAY) and the fast is a constant RECONNECT_DELAY 15 seconds by default.
+The `reconnect` command calculates a delay, based on if it's a fast or a backoff reconnect, and fires a delayed connect event with gen_fsm:send_event_after/2. The backoff delay is a quadratic one (tries² × BACKOFF_DELAY + RECONNECT_DELAY) and the fast is a constant RECONNECT_DELAY (15 seconds by default).
 
 In the `connecting` state we handle 3 events: `timeout`, `exit` and `success`. `success` is sent from the connection process when the TCP connection is successfully established, the bot then sends the irc login commands and changes to the `registering` state (with a timeout set again, REGISTER_TIMEOUT).
 
@@ -15,7 +15,7 @@ The `registering` state is very similar to the `connecting`. It similarly handle
 
 The `ready` state is the main operational state of the ircbot. It handles a {send, Msg} and {received, Msg} events (commands). The {send, Msg} command is forwarded to the connection process. The {received, Msg} event is received from the connection process, and dispatched to the gen_event manager that handles the plugins. Everything else is handled by the plugins (including joining channels, responding to server PINGs and to CTCP requests).
 
-In the `ready` state I also handle exit events, which as ever trigger a reconnect event.
+The ready state doesn't have any timeouts, but the connection process will die if there's nohing happening for some time. In the `ready` state will then handle the exit event, which as ever will change to standby and trigger a reconnect event. 
 
 
-There are some catch-all event handlers in almost all the states that should probably be removed. It's a kind of defansive programing that's not idiomatic in the Erlang world. The Erlang way is "fail early, fail often… and use supervisors!".
+There are some catch-all event handlers in almost all the states that should probably be removed. It's a kind of defensive programing that's not idiomatic in the Erlang world. The Erlang way is "fail early, fail often… and use supervisors!".
