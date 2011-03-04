@@ -14,7 +14,11 @@ In the connecting state we handle 3 events: `timeout`, `exit` and `success`. suc
 The `exit` event is triggered when the fsm detects that the connection child process is dead (see also handle_info in the fsm source). `timeout` is triggered if no other event is received for CONNECT_TIMEOUT time (this needs to be at least as long as a dns resolve could take). Both on exit and timeout the handler will send a reconnect event to itself and change back to the `standby` state.
 
 ## registering
-The registering state is very similar to the `connecting`. It similarly handles a `timeout` and `exit` events and goes back to the `standby` state. It waits for the welcome command (001) from the irc server, and if it receives it, it'll notify the plugins that the system is online, and continue to the `ready` state.
+The registering state is very similar to the `connecting`. It similarly handles a `timeout` and `exit` events and goes back to the `standby` state. 
+
+The main purpose of this state is to wait for the 001 "welcome" response from the irc server. When it receives it, it'll notify the plugins that the system is online, and continue to the `ready` state. Then it's the job of plugins, like for example the channels plugin will connect to all the configured channels, to initialize their state.
+
+Here I should probably also handle a 433 "nickname is in use" response from the irc server.
 
 ## ready
 The ready state is the main operational state of the ircbot. It handles a {send, Msg} and {received, Msg} events (commands). The {send, Msg} command is forwarded to the connection process. The {received, Msg} event is received from the connection process, and dispatched to the gen_event manager that handles the plugins. Everything else is handled by the plugins (including joining channels, responding to server PINGs and to CTCP requests).
