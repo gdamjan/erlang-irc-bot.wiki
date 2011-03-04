@@ -19,7 +19,7 @@ The registering state is very similar to the `connecting`. It similarly handles 
 ## ready
 The ready state is the main operational state of the ircbot. It handles a {send, Msg} and {received, Msg} events (commands). The {send, Msg} command is forwarded to the connection process. The {received, Msg} event is received from the connection process, and dispatched to the gen_event manager that handles the plugins. Everything else is handled by the plugins (including joining channels, responding to server PINGs and to CTCP requests).
 
-The ready state doesn't have any timeouts, but the connection process will die if there's nohing happening for some time. In the `ready` state will then handle the exit event, which as ever will change to standby and trigger a reconnect event. 
+The ready state doesn't have any timeouts, but the connection process will die if there's nohing happening for some time. In the ready state I handle the exit event, which as ever will change to standby and trigger a reconnect event. 
 
 ### notes
 There are some catch-all event handlers in almost all the states that should probably be removed. It's a kind of defensive programing that's not idiomatic in the Erlang world. The Erlang way is "fail early, fail often… and use supervisors!".
