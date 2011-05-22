@@ -23,7 +23,7 @@ loop_forever() ->
     receive _ -> ok end,
     loop_forever().
 ```
-By default it's using the `settings.cfg` file in the source dir. An example of is included with the source.
+By default it's using the `settings.cfg` file in the source dir. An example of is included with the [[source|https://github.com/gdamjan/erlang-irc-bot/blob/master/settings.cfg.sample]].
 
 To connect to the running bot, you can use the erlang remote shell:
 ```
