@@ -13,4 +13,4 @@ With all the plugins loaded, the bot supports the following commands (commands a
 
 The bot responds to CTCP-PING, CTCP-VERSION and irc invites. Also, it will detect .pdf, .tiff, .doc urls on the channel and respond with a coresponding google docs viewer url.
 
-Please report problems, bugs and feature requests in the github [issues](http://github.com/gdamjan/erlang-irc-bot/issues) system.
+Please report problems, bugs and feature requests in the [github issues](http://github.com/gdamjan/erlang-irc-bot/issues) system.
