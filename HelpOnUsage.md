@@ -1,4 +1,4 @@
-With all the plugins loaded, the bot supports the following commands:
+With all the plugins loaded, the bot supports the following commands (commands are written on the beginning of the line):
 
 * `!tell <nick> something` - leave a message for another user, he'll get it as soon as he joins any channel the bot is on, or if he sends a message
 * `!ask <nick> something` - alias for above
@@ -13,4 +13,4 @@ With all the plugins loaded, the bot supports the following commands:
 
 The bot responds to CTCP-PING, CTCP-VERSION and irc invites. Also, it will detect .pdf, .tiff, .doc urls on the channel and respond with a coresponding google docs viewer url.
 
-Please report problems, bugs and feature requests in the github ticket system: http://github.com/gdamjan/erlang-irc-bot/issues
+Please report problems, bugs and feature requests in the github [issues](http://github.com/gdamjan/erlang-irc-bot/issues) system.
