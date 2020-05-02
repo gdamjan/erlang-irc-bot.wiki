@@ -1,4 +1,7 @@
-# Finite State Machine (FSM)
+# ircbot State Machine
+
+<img src="./ircbot-statem.svg">
+
 Here I try to document the finite state machine I've created for the bot.
 
 The core of the bot is a [[gen_fsm|http://www.erlang.org/doc/man/gen_fsm.html]] process that has two child processes. First of the children is a [[gen_event|http://www.erlang.org/doc/man/gen_event.html]] process that manages the [[Plugins]]. The other process is created when needed and handles the tcp connection. The FSM (ircbot_fsm.erl) has 4 states: `standby`, `connecting`, `registering` and `ready`. 
